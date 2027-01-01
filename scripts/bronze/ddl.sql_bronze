@@ -1,21 +1,20 @@
 /*
     Purpose:
-    Create the Silver-layer tables required for quick-commerce operations analysis.
-    These tables support analysis of order fulfilment, picking efficiency,
-    scan accuracy, inventory discrepancies, and shrinkage.
+    Create the Bronze-layer tables required for quick-commerce operations analysis.
+    These tables store raw order, order-item, HHD scan, and inventory-log data.
 */
 
--- Create Silver schema if it does not exist.
-IF SCHEMA_ID('silver') IS NULL
-    EXEC('CREATE SCHEMA silver');
+-- Create Bronze schema if it does not exist.
+IF SCHEMA_ID('bronze') IS NULL
+    EXEC('CREATE SCHEMA bronze');
 GO
 
 -- 1. Orders Table
-IF OBJECT_ID('silver.orders', 'U') IS NOT NULL
-    DROP TABLE silver.orders;
+IF OBJECT_ID('bronze.orders', 'U') IS NOT NULL
+    DROP TABLE bronze.orders;
 GO
 
-CREATE TABLE silver.orders
+CREATE TABLE bronze.orders
 (
     order_id                 VARCHAR(50),
     store_id                 VARCHAR(50),
@@ -35,11 +34,11 @@ CREATE TABLE silver.orders
 GO
 
 -- 2. Order Items Table
-IF OBJECT_ID('silver.order_items', 'U') IS NOT NULL
-    DROP TABLE silver.order_items;
+IF OBJECT_ID('bronze.order_items', 'U') IS NOT NULL
+    DROP TABLE bronze.order_items;
 GO
 
-CREATE TABLE silver.order_items
+CREATE TABLE bronze.order_items
 (
     order_item_id       VARCHAR(50),
     order_id            VARCHAR(50),
@@ -56,11 +55,11 @@ CREATE TABLE silver.order_items
 GO
 
 -- 3. HHD Scans Table
-IF OBJECT_ID('silver.hhd_scans', 'U') IS NOT NULL
-    DROP TABLE silver.hhd_scans;
+IF OBJECT_ID('bronze.hhd_scans', 'U') IS NOT NULL
+    DROP TABLE bronze.hhd_scans;
 GO
 
-CREATE TABLE silver.hhd_scans
+CREATE TABLE bronze.hhd_scans
 (
     scan_id                VARCHAR(50),
     order_id               VARCHAR(50),
@@ -79,11 +78,11 @@ CREATE TABLE silver.hhd_scans
 GO
 
 -- 4. Inventory Logs Table
-IF OBJECT_ID('silver.inventory_logs', 'U') IS NOT NULL
-    DROP TABLE silver.inventory_logs;
+IF OBJECT_ID('bronze.inventory_logs', 'U') IS NOT NULL
+    DROP TABLE bronze.inventory_logs;
 GO
 
-CREATE TABLE silver.inventory_logs
+CREATE TABLE bronze.inventory_logs
 (
     log_id                      VARCHAR(50),
     log_date                    VARCHAR(50),
