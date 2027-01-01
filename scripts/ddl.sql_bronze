@@ -1,0 +1,106 @@
+/*
+    Purpose:
+    Create the Silver-layer tables required for quick-commerce operations analysis.
+    These tables support analysis of order fulfilment, picking efficiency,
+    scan accuracy, inventory discrepancies, and shrinkage.
+*/
+
+-- Create Silver schema if it does not exist.
+IF SCHEMA_ID('silver') IS NULL
+    EXEC('CREATE SCHEMA silver');
+GO
+
+-- 1. Orders Table
+IF OBJECT_ID('silver.orders', 'U') IS NOT NULL
+    DROP TABLE silver.orders;
+GO
+
+CREATE TABLE silver.orders
+(
+    order_id                 VARCHAR(50),
+    store_id                 VARCHAR(50),
+    batch_id                 VARCHAR(50),
+    picker_id                VARCHAR(50),
+    hhd_device_id            VARCHAR(50),
+    order_received_ts        VARCHAR(50),
+    batch_assigned_ts        VARCHAR(50),
+    picking_started_ts       VARCHAR(50),
+    picking_completed_ts     VARCHAR(50),
+    de_handoff_ts            VARCHAR(50),
+    order_to_de_handoff_sec  VARCHAR(20),
+    total_items_ordered      VARCHAR(20),
+    order_value_inr          VARCHAR(50),
+    order_status             VARCHAR(50)
+);
+GO
+
+-- 2. Order Items Table
+IF OBJECT_ID('silver.order_items', 'U') IS NOT NULL
+    DROP TABLE silver.order_items;
+GO
+
+CREATE TABLE silver.order_items
+(
+    order_item_id       VARCHAR(50),
+    order_id            VARCHAR(50),
+    sku_id              VARCHAR(50),
+    sku_name            VARCHAR(150),
+    category            VARCHAR(100),
+    velocity_tier       VARCHAR(50),
+    qty_ordered         VARCHAR(20),
+    qty_picked          VARCHAR(20),
+    unit_selling_price  VARCHAR(50),
+    unit_cost           VARCHAR(50),
+    is_stockout         VARCHAR(20)
+);
+GO
+
+-- 3. HHD Scans Table
+IF OBJECT_ID('silver.hhd_scans', 'U') IS NOT NULL
+    DROP TABLE silver.hhd_scans;
+GO
+
+CREATE TABLE silver.hhd_scans
+(
+    scan_id                VARCHAR(50),
+    order_id               VARCHAR(50),
+    order_item_id          VARCHAR(50),
+    store_id               VARCHAR(50),
+    picker_id              VARCHAR(50),
+    hhd_device_id          VARCHAR(50),
+    sku_id                 VARCHAR(50),
+    aisle_zone             VARCHAR(50),
+    scan_timestamp         VARCHAR(50),
+    pick_time_seconds      VARCHAR(20),
+    system_expected_qty    VARCHAR(20),
+    physical_scanned_qty   VARCHAR(20),
+    scan_status            VARCHAR(50)
+);
+GO
+
+-- 4. Inventory Logs Table
+IF OBJECT_ID('silver.inventory_logs', 'U') IS NOT NULL
+    DROP TABLE silver.inventory_logs;
+GO
+
+CREATE TABLE silver.inventory_logs
+(
+    log_id                      VARCHAR(50),
+    log_date                    VARCHAR(50),
+    store_id                    VARCHAR(50),
+    sku_id                      VARCHAR(50),
+    sku_name                    VARCHAR(150),
+    category                    VARCHAR(100),
+    velocity_tier               VARCHAR(50),
+    unit_cost                   VARCHAR(50),
+    opening_stock_qty           VARCHAR(20),
+    restocked_qty               VARCHAR(20),
+    system_closing_stock_qty    VARCHAR(20),
+    physical_closing_stock_qty  VARCHAR(20),
+    expired_qty                 VARCHAR(20),
+    damaged_qty                 VARCHAR(20),
+    ghost_stock_variance_qty    VARCHAR(20),
+    shrinkage_value_inr         VARCHAR(50),
+    total_inventory_value_inr   VARCHAR(50)
+);
+GO
