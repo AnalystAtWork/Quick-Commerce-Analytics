@@ -19,22 +19,22 @@ This project analyzes 30 days of operational data across three Mumbai dark store
 
 The project uses four interconnected datasets representing different stages of dark store operations.
 
-### 1. `orders_messy.csv` – Order Information
+### 1. `orders` – Order Information
 - Contains one record per customer order.
 - Tracks order arrival timestamps, assigned pickers, and DE handoff times.
 - Used to analyze overall order fulfillment efficiency.
 
-### 2. `order_items_messy.csv` – Order Item Details
+### 2. `order_items` – Order Item Details
 - Contains individual products associated with each order.
 - Tracks product categories, quantities, prices, and stockout status.
 - Helps identify fast-moving products and product availability issues.
 
-### 3. `hhd_scans_messy.csv` – Handheld Device Scan Logs
+### 3. `hhd_scans` – Handheld Device Scan Logs
 - Records individual barcode scanning activities performed by warehouse pickers.
 - Tracks item picking time and ghost stock incidents.
 - Helps evaluate picking efficiency and inventory accuracy.
 
-### 4. `inventory_logs_messy.csv` – Daily Inventory Records
+### 4. `inventory_logs` – Daily Inventory Records
 - Contains daily inventory information for each product.
 - Tracks opening stock, wastage, shrinkage, and closing inventory.
 - Helps identify inventory losses and stock discrepancies.
